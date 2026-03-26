@@ -94,40 +94,6 @@ flask-cors>=3.0.0
 python-socketio>=5.0.0
 python-engineio>=4.0.0
 ```
-
----
-
-## 🔧 Configuration
-
-### Exercise Thresholds
-Modify exercise detection thresholds in `app.py`:
-
-```python
-ExerciseType.PUSHUP: ExerciseThresholds(
-    "Push-up", 
-    down_angle_min=70,      # Minimum angle when down
-    down_angle_max=100,     # Maximum angle when down
-    up_angle_min=160,       # Minimum angle when up
-    up_angle_max=180,       # Maximum angle when up
-    joint_points=(11, 13, 15)  # MediaPipe landmark indices
-)
-```
-
-### Calorie Calculation
-MET values are customizable for different intensities:
-
-```python
-EXERCISE_METS = {
-    'Push-up': 8.0,
-    'Squat': 5.0,
-    'Sit-up': 8.0,
-    'Pull-up': 8.0,
-    'Walking': 3.5
-}
-```
-
----
-
 ## 🎮 How It Works
 
 ### 1. **Pose Detection**
@@ -182,36 +148,6 @@ EXERCISE_METS = {
 | Sit-up | Sitting to Standing | Torso 30-160° | Hip-Knee |
 | Pull-up | Hanging | Elbow angle 30-80° | Shoulder-Elbow |
 | Walking | Standing | Knee difference > 15° | Knees (25, 26) |
-
----
-
-## 🗄️ Database Schema
-
-### sessions table
-```sql
-CREATE TABLE sessions (
-    id INTEGER PRIMARY KEY,
-    start_time TIMESTAMP,
-    end_time TIMESTAMP,
-    total_duration INTEGER,        -- in seconds
-    total_calories REAL
-)
-```
-
-### exercises table
-```sql
-CREATE TABLE exercises (
-    id INTEGER PRIMARY KEY,
-    session_id INTEGER,
-    exercise_name TEXT,
-    rep_count INTEGER,
-    calories_burned REAL,
-    duration INTEGER,              -- in seconds
-    timestamp TIMESTAMP
-)
-```
-
----
 
 ## 🎥 Usage Tips
 
@@ -296,13 +232,6 @@ Contributions are welcome! Please follow these steps:
 - Advanced analytics
 - Workout plans and coaching
 
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
 
 ## 🙏 Acknowledgments
 
@@ -310,19 +239,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - **OpenCV**: For real-time computer vision
 - **Flask**: For web framework
 - **Socket.IO**: For real-time communication
-
----
-
-## 📧 Support & Feedback
-
-Have questions or suggestions? 
-
-- 📧 Email: your-email@example.com
-- 🐛 Issues: Report bugs on GitHub Issues
-- 💡 Ideas: Share feature requests in Discussions
-- ⭐ Star us if you find this helpful!
-
----
 
 ## 🗺️ Roadmap
 
@@ -337,31 +253,6 @@ Have questions or suggestions?
 - [ ] Cloud sync (optional)
 - [ ] Wearable device integration
 
----
-
-## 📸 Screenshots
-
-*Coming soon! Add screenshots of your dashboard and analysis*
-
-```
-🏋️ Dashboard Preview:
-┌─────────────────────────────────────┐
-│  💪 Gym Posture Tracker             │
-│  🟢 System Active                   │
-├─────────────────────────────────────┤
-│ 🏃 Duration: 12:34    🔥 Calories: 245.5 kcal  │
-│ 💪 Total Reps: 156                  │
-├─────────────────────────────────────┤
-│ 📋 Active Exercises:                │
-│ ┌─────────────────────────────────┐ │
-│ │ Push-up        ● ACTIVE         │ │
-│ │ Reps: 56       Calories: 85.2   │ │
-│ └─────────────────────────────────┘ │
-│ ┌─────────────────────────────────┐ │
-│ │ Squat                           │ │
-│ │ Reps: 45       Calories: 95.3   │ │
-│ └─────────────────────────────────┘ │
-└─────────────────────────────────────┘
 ```
 
 ---
